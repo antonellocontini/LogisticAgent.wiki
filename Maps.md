@@ -6,8 +6,12 @@ This is the list of working maps:
 * `icelab_black`
 * `icelab_room`
 * `model5`
+* `ice_full_20201005`
 
 Maps can be found in the `maps` directory.
+
+In addition to this, in the `params` directory, there is an `initial_poses.txt` file that
+contains the initial position of the robots on the map, for each possible configuration.
 
 ## Directory structure
 
@@ -27,6 +31,7 @@ For each map, these files must be present:
 * `points.inc`
 * `vertex.yaml`
 
+## Detailed explanation
 ### `.graph`
 
 This file contains the graph structure. Each vertex is defined by its position and by its neighbours.
@@ -46,7 +51,7 @@ Example:
 19    # x coordinate of the vertex (px)
 325   # y coordinate of the vertex (px)
 2     # number of neighbours
-# follows list of neighbours
+# follow neighbours
 1     # neighbour 1 id
 S     # approximate cardinal direction in respect of the vertex (from patrolling_sim)
 76    # weight of the edge (usually the distance in pixels)
@@ -124,3 +129,18 @@ src_vertex: [7]
 dst_vertex: [16,17,18]
 ```
 Currently, only a single pickup vertex is supported.
+
+### `params/initial_poses.txt`
+Each row contains the robot's position for a specific configuration, defined by the map name and the number of robots.
+Example:
+```
+[InitialPoses]
+...
+grid_1: [0.76, 6.92]
+grid_2: [0.76, 6.92, 12.92, 6.92]
+grid_4: [0.76, 9.96, 0.76, 3.88, 12.92, 9.96, 12.92, 3.88]
+grid_6: [0.76, 9.96, 0.76, 6.92, 0.76, 3.88, 12.92, 9.96, 12.92, 6.92, 12.92, 3.88]
+```
+In this example, there are initial positions for the grid map with 1, 2, 4 or 6 robots.
+the positions are defined in this fashion: `[x_1, y_1, x_2, y_2, ..., x_n, y_n]`.
+The values are the coordinates of the robots in respect of the origin and are expressed in meters.
