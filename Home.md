@@ -1,4 +1,6 @@
-In this wiki you can find documentation about this project.
+In this wiki you can find additional documentation about this project.
+Check out the README to now how to launch the software and how to configure
+the most important parameters.
 
 The **Maps** page describes how maps are defined and how to define the robots' 
 initial positions inside the maps.
