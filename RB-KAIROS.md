@@ -83,9 +83,9 @@ It is necessary to set some flags in the `tmux_run_exp.sh` script to properly co
 Make sure that the `USE_KAIROS_SIM` is set to `false`.
 Set the `USE_KAIROS_A` or/and `USE_KAIROS_B` flags to `true`.
 Each robot has `KAIROS_FRAME_*`, `KAIROS_NAME_*` and `KAIROS_ORDER_*` flags.
-`KAIROS_FRAME_*` must be set to the map frame of the robot.
-`KAIROS_NAME_*` is the name of the robot in ROS.
-`KAIROS_ORDER_*` is an integer telling in which order the robots receives the token. Each robot should have a different value, starting from `0`.
+* `KAIROS_FRAME_*` must be set to the map frame of the robot.
+* `KAIROS_NAME_*` is the name of the robot in ROS.
+* `KAIROS_ORDER_*` is an integer telling in which order the robots receives the token. Each robot should have a different value, starting from `0`.
 
 ## RB-KAIROS setup
 On the robots, the program is run through the `run_kairos_agents.sh` script.
