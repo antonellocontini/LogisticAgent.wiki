@@ -105,4 +105,5 @@ The run the `master_sync` node. Click the green icon on the upper right part of 
 You should be able to see on each robot and on the external machine the `move_base` topics of the other machines.
 
 ### Run `logistic_sim`
-TODO...
+First, run `tmux_run_exp.sh` on the external machine. This will launch the task planner.
+Then, run `run_kairos_agent.sh` on each robot.
