@@ -3,8 +3,8 @@ Currently, only two robots are supported.
 `git clone` the repository. Then copy on each robot only the `logistic_sim` directory and paste it inside the robot package folder.
 
 ## `multimaster_fkie` setup (only once)
-This step may not be necessary with the robots in the ICE-Laboratory, where the package should be installed and configured.
-You still need to follow this step for your PC.
+**This step may not be necessary with the robots in the ICE-Laboratory**, where the package should be installed and configured.
+**You still need to follow this step for your PC if its the first time.**
 Otherwise, follow the [official guide](http://www.iri.upc.edu/files/scidoc/1607-Multi-master-ROS-systems.pdf) to know how to properly configure the network on both the robots and the external monitoring machine.
 
 Then, you need to configure the `master_sync_fkie` package to share between the ROS masters only the topics related to move_base and to explicitly ignore some RB-KAIROS nodes with conflicting names.
