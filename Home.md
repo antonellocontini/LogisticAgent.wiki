@@ -7,4 +7,4 @@ initial positions inside the maps.
 
 The **Tasks** page describes how the MAPD tasks are defined.
 
-The **RB-KAIROS** page explains how to use this package with actual robots, while **RB-KAIROS simulator** explains how to use the simulator.
+The **RB-KAIROS** page explains how to use this package with actual robots.
