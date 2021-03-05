@@ -12,4 +12,7 @@ bool remove
 bool result
 ```
 
-`u` and `v` are the vertices of edge (u,v) <img src="https://render.githubusercontent.com/render/math?math=(u,v)">
+<img src="https://render.githubusercontent.com/render/math?math=u">
+and
+<img src="https://render.githubusercontent.com/render/math?math=v">
+are the vertices of edge <img src="https://render.githubusercontent.com/render/math?math=(u,v)">
