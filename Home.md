@@ -8,3 +8,7 @@ initial positions inside the maps.
 The **Tasks** page describes how the MAPD tasks are defined.
 
 The **RB-KAIROS** page explains how to use this package with actual robots.
+
+The **Services** page illustrates the ROS services defined by this package.
+
+The **Token topic** page describes the fields of the token topic.
