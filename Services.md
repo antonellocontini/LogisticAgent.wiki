@@ -40,3 +40,16 @@ uint32[]    DSTS
 ```
 
 The task planner listens for request messages and propagates the new tasks to the robots via the token.
+
+## RobotReady
+The `RobotReady` service is used to notify the task planner when the agents are ready to receive the token.
+The task planner listens to the requests made by the agents.
+```
+uint32      ID_ROBOT
+---
+```
+The `ID_ROBOT` field contains the id of the agent making the request.
+
+Only when all agents have called this service the task planner will initiate the token loop.
+
+You don't need to call this service explicitly, this is already done automatically at startup.
