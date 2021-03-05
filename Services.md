@@ -22,3 +22,21 @@ If `remove` is true, then the edge (u,v) gets removed.
 If both are true, then the edge is removed.
 
 The field `result` in the response is true if the change has been executed successfully.
+
+## AddMissions
+The `AddMissions` service is used to interactively add new MAPD tasks during execution.
+```
+Mission[]   MISSION
+---
+```
+Each element of the `MISSION` array defines one MAPD task.
+
+The `Mission` message contains various fields, however, when used in this way, only one field must be specified:
+```
+# contains the destinations vertices that must be reached through the route
+# in the current implementation pickup and home vertices are known by the agents
+# and must not be specified
+uint32[]    DSTS
+```
+
+The task planner listens for request messages and propagates the new tasks to the robots via the token.
