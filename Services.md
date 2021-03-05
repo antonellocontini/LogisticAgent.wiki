@@ -1,7 +1,9 @@
 This package defines various services:
 
 ## ChangeEdge
-The `OnlineDCOPTaskPlanner` listens for requests on the `ChangeEdge` service.
+The `ChangeEdge` service is used to notify changes on the graph.
+
+The `OnlineDCOPTaskPlanner` listens for requests on the `ChangeEdge` service and propagates these changes to the robots.
 It is defined like so:
 ```
 uint32 u
