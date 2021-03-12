@@ -43,3 +43,14 @@ Each agent sends out a command for reaching a new vertex only when the values on
 In this function, the agents also check whether repair events or new tasks have been issued by the task planner.
 When the agents are synchronized, the `NEED_REPAIR` and `NEW_MISSIONS_AVAILABLE` flags are checked. The first agent that sees the `NEED_REPAIR` flag set it at false and then sets the `REPAIR` flag at true, signalling other agents that the repair phase has started.
 The same happens for the `NEW_MISSIONS_AVAILABLE` flag, but in this case, the `ALLOCATE` flag is set to true.
+
+# `move_base` communication
+Communication with the robotic base is performed using `move_base`.
+This is implemented in the `Agent` class, which `OnlineDCOPAgent` extends.
+The `void sendGoal(int next_vertex)` function is used to tell the mobile base to reach the coordinates of `next_vertex`.
+`move_base` calls the `goalDoneCallback` function when the goal completes, which may happen successfully or not.
+If the goal is completed successfully, this function sets a `goal_success` field at true.
+This field is used by the agent for synchronization.
+Otherwise, a series of low-level commands are issued to the motors to move the robot away from difficult positions, which are usually the cause of failures. These commands are only understood by the simulated robots inside Stage and not by the RB-KAIROS.
+If this is not sufficient, it will also clear the robot costmaps. This is because sometimes the costmaps of the robots inside Stage fail to update.
+Costmaps are cleared only on the simulated robots.
